@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { useAppContainer } from '@application/context/AppContainerContext';
 import { searchKnowledgeBase } from '@domain/services/searchService';
+import { BookTitleCarousel } from './BookTitleCarousel';
 
 interface EditorialChromeProps {
   currentBookTitle?: string;
@@ -245,32 +246,8 @@ export const EditorialChrome: React.FC<EditorialChromeProps> = ({
           </div>
         </div>
 
-        {/* Horizontal Clickable Editorial Title Marquee (iconic Stripe Press touch!) */}
-        <div className="px-4 sm:px-6 lg:px-8 py-2.5 overflow-x-auto sp-marquee-scroll border-b border-[var(--sp-border)]">
-          <div className="flex items-baseline gap-7 sm:gap-10 whitespace-nowrap">
-            {books.map((b) => {
-              const isActive = location.pathname === `/book/${b.slug}`;
-              return (
-                <Link
-                  key={b.id}
-                  to={`/book/${b.slug}`}
-                  className={`group inline-flex items-baseline gap-1.5 transition ${
-                    isActive ? 'opacity-100' : 'opacity-50 hover:opacity-95'
-                  }`}
-                >
-                  <span
-                    className={`font-editorial text-[24px] sm:text-[29px] leading-none tracking-[-0.01em] ${
-                      isActive ? 'italic font-medium' : 'italic font-normal'
-                    }`}
-                  >
-                    {b.shortTitle}
-                  </span>
-                  <sup className="font-editorial text-[11px] opacity-80">({b.volumeNumber})</sup>
-                </Link>
-              );
-            })}
-          </div>
-        </div>
+        {/* Seamless Auto-Scrolling & Draggable Editorial Title Carousel */}
+        <BookTitleCarousel books={books} currentPath={location.pathname} />
       </header>
 
       {/* MAIN PAGE CONTENT */}
